@@ -1,0 +1,167 @@
+.page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: #0f1115;
+  color: #e6eaf2;
+}
+
+.header h1 {
+  font-size: clamp(1.8rem, 2.3vw, 2.4rem);
+  margin-bottom: 0.35rem;
+}
+
+.header p {
+  color: #969cad;
+  margin-bottom: 1.5rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(210px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 14px;
+  background: #161922;
+  border: 1px solid #2b3040;
+  border-top: 2px solid #5e6ad2;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 28%);
+  padding: 0.9rem;
+}
+
+.columnLabel {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  color: #8f96ab;
+  letter-spacing: 0.04em;
+}
+
+.columnInput {
+  width: 100%;
+  margin-top: 0.35rem;
+  border: 1px solid #343a4d;
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e6eaf2;
+  background: #0f1118;
+}
+
+.columnInput:focus-visible,
+.formInput:focus-visible,
+.addButton:focus-visible,
+.deleteButton:focus-visible {
+  outline: 2px solid #5e6ad2;
+  outline-offset: 1px;
+}
+
+.cardList {
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.card {
+  border: 1px solid #2f3548;
+  border-left: 3px solid #209dd7;
+  border-radius: 10px;
+  background: #171b26;
+  padding: 0.7rem;
+  cursor: grab;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 30%);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.card h3 {
+  font-size: 0.92rem;
+}
+
+.card p {
+  color: #9aa1b5;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.deleteButton {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+  background: #232838;
+  color: #d9deea;
+  font-size: 0.76rem;
+}
+
+.deleteButton:hover {
+  background: #2b3145;
+}
+
+.addCardForm {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.formInput {
+  border: 1px solid #343a4d;
+  border-radius: 8px;
+  padding: 0.5rem 0.55rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  resize: vertical;
+  color: #e6eaf2;
+  background: #0f1118;
+}
+
+.addButton {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  background: #5e6ad2;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 12px rgb(94 106 210 / 28%);
+}
+
+.addButton:hover {
+  filter: brightness(1.05);
+}
+
+.dragHint {
+  margin-top: 1rem;
+  color: #9199ad;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1200px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(230px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
